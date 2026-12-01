@@ -3,11 +3,11 @@ export const site = {
   tagline: "Premium Aftermarket Parts for Jetour T2",
   description:
     "Premium wholesale aftermarket parts for the Jetour T2. Sourced through our network of ISO 9001 & IATF 16949 certified manufacturing partners.",
-  phone: "+86 153 6580 6070",
-  whatsapp: "8615365806070",
-  wechat: "JETOURKITS",
-  wechatQr: "/images/wechat-qr-code.webp",
-  email: "contact@jetourkits.com",
+  phone: "+86 133 8026 2534",
+  whatsapp: "8613380262534",
+  wechat: "SOURCINGBROS",
+  wechatQr: "/wechat-qr.jpg",
+  email: "contact@sourcingbros.com",
   address: "China,China",
 };
 
