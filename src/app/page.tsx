@@ -20,6 +20,7 @@ import ProductCard from "@/components/ProductCard";
 import BeforeAfter from "@/components/BeforeAfter";
 import TerrainTabs from "@/components/TerrainTabs";
 import HowItWorks from "@/components/HowItWorks";
+import BodyKitShowcase, { type ShowcaseKit } from "@/components/BodyKitShowcase";
 import { listProducts } from "@/lib/products-db";
 import type { Metadata } from "next";
 
@@ -64,6 +65,26 @@ export const revalidate = 60;
 export default async function HomePage() {
   const products = await listProducts();
   const featured = products.filter((p) => p.featured).slice(0, 4);
+
+  // Premium full body kits for the transformation showcase
+  const bodyKits: ShowcaseKit[] = products
+    .filter(
+      (p) =>
+        (p.kitType === "Full Body Kit" || p.kitType === "Full Armor Kit") &&
+        p.price > 500
+    )
+    .sort((a, b) => b.price - a.price)
+    .slice(0, 6)
+    .map((p) => ({
+      slug: p.slug,
+      name: p.name,
+      price: p.price,
+      thumbnail: p.thumbnail,
+      style: p.style,
+      kitType: p.kitType,
+      components: p.components,
+      description: p.description,
+    }));
 
   const t2Count = products.filter((p) => p.model === "T2").length;
 
@@ -208,13 +229,16 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 04 — How It Works */}
+      {/* 04 — Full Body Kit Showcase */}
+      {bodyKits.length > 0 && <BodyKitShowcase kits={bodyKits} />}
+
+      {/* 05 — How It Works */}
       <HowItWorks />
 
-      {/* 05 — Terrain tabs */}
+      {/* 06 — Terrain tabs */}
       <TerrainTabs />
 
-      {/* 06 — OEM-fit full-bleed */}
+      {/* 07 — OEM-fit full-bleed */}
       <section className="relative h-[70dvh] min-h-[500px] overflow-hidden bg-charcoal">
         <Image
           src="/images/oem-fit.webp"
@@ -245,7 +269,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 07 — Before / After */}
+      {/* 08 — Before / After */}
       <section className="border-y border-line bg-paper">
         <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 sm:py-28">
           <div className="mx-auto max-w-2xl text-center">
@@ -271,7 +295,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 08 — Our advantage */}
+      {/* 09 — Our advantage */}
       <section className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 sm:py-28">
         <div className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">Why Buy From Us</p>
@@ -298,7 +322,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 09 — Testimonials */}
+      {/* 10 — Testimonials */}
       <section className="bg-charcoal">
         <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 sm:py-28">
           <div className="mx-auto max-w-2xl text-center">
@@ -338,7 +362,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 10 — Explore cards */}
+      {/* 11 — Explore cards */}
       <section className="bg-charcoal">
         <div className="mx-auto max-w-[1440px] px-4 pb-20 sm:px-6 sm:pb-28">
           <div className="mb-14 text-center">
@@ -369,7 +393,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 11 — Wholesale CTA */}
+      {/* 12 — Wholesale CTA */}
       <section className="bg-charcoal px-4 py-20 sm:px-6 sm:py-28">
         <div className="mx-auto max-w-4xl text-center">
           <p className="eyebrow-dark">Wholesale</p>
