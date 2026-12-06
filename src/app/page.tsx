@@ -19,6 +19,7 @@ import HeroCarousel from "@/components/HeroCarousel";
 import ProductCard from "@/components/ProductCard";
 import BeforeAfter from "@/components/BeforeAfter";
 import TerrainTabs from "@/components/TerrainTabs";
+import HowItWorks from "@/components/HowItWorks";
 import { listProducts } from "@/lib/products-db";
 import type { Metadata } from "next";
 
@@ -65,7 +66,6 @@ export default async function HomePage() {
   const featured = products.filter((p) => p.featured).slice(0, 4);
 
   const t2Count = products.filter((p) => p.model === "T2").length;
-  const t2From = "$420";
 
   const advantages = [
     {
@@ -157,62 +157,11 @@ export default async function HomePage() {
       {/* 01 — Hero */}
       <HeroCarousel />
 
-      {/* 02 — T2 showcase */}
-      <section className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 sm:py-28">
-        <div className="mb-14 text-center">
-          <p className="eyebrow">The Platform</p>
-          <h2 className="display-lg mx-auto mt-5 max-w-3xl">
-            Built for the Jetour T2.
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted">
-            Mars Explorer full armor, Stargazer aero, LED wings and Ironclad bumpers — every kit is CAD-matched to factory mounting points. No cutting, no welding, no guesswork.
-          </p>
-        </div>
-
-        <Link
-          href="/products?model=T2"
-          className="group card-coda flex flex-col overflow-hidden sm:flex-row"
-        >
-          <div className="relative aspect-[16/10] sm:aspect-auto sm:h-full sm:w-1/2">
-            <Image
-              src="/images/model-t2.webp"
-              alt="Jetour T2"
-              fill
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-              sizes="(max-width: 640px) 100vw, 50vw"
-            />
-          </div>
-          <div className="flex flex-1 flex-col justify-center p-6 sm:p-12">
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="title">Jetour T2</p>
-                <p className="mt-1 text-xs text-faint">The off-road flagship.</p>
-              </div>
-              <span className="rounded-full bg-accent/10 px-3 py-1 font-sans text-[10px] font-bold uppercase tracking-wider text-accent">
-                {t2Count} kits
-              </span>
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
-              The widest platform in our catalog. Off-road armor, mecha wide bodies, urban aero — three ways to transform one vehicle.
-            </p>
-            <div className="mt-6 flex items-center justify-between border-t border-line pt-5">
-              <span className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-muted">
-                From {t2From}
-              </span>
-              <span className="flex items-center gap-2 font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-ink transition-colors group-hover:text-accent">
-                Explore
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" strokeWidth={2} />
-              </span>
-            </div>
-          </div>
-        </Link>
-      </section>
-
-      {/* 03 — Stats strip */}
+      {/* 02 — Stats strip */}
       <section className="border-y border-line bg-paper">
         <div className="mx-auto grid max-w-[1440px] divide-y divide-line sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
           {[
-            { value: "50+", label: "Product Lines" },
+            { value: `${t2Count}+`, label: "Kits Available" },
             { value: "30+", label: "Countries Served" },
             { value: "ISO 9001", label: "& IATF 16949" },
             { value: "OEM", label: "Certified Partners" },
@@ -229,10 +178,43 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 04 — Terrain tabs */}
+      {/* 03 — Featured products (moved up for conversion) */}
+      <section className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 sm:py-28">
+        <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="eyebrow">Most Popular Kits</p>
+            <h2 className="display-lg mt-5">Build your Jetour T2.</h2>
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">
+              Off-road armor, mecha wide bodies, urban aero — the kits our
+              wholesale customers build most.
+            </p>
+          </div>
+          <Link
+            href="/products?model=T2"
+            className="hidden shrink-0 items-center gap-2 font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-ink transition-colors hover:text-accent sm:flex"
+          >
+            View all <MoveRight className="h-4 w-4" strokeWidth={2} />
+          </Link>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {featured.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </div>
+        <div className="mt-10 text-center sm:hidden">
+          <Link href="/products?model=T2" className="btn-ghost">
+            View all kits
+          </Link>
+        </div>
+      </section>
+
+      {/* 04 — How It Works */}
+      <HowItWorks />
+
+      {/* 05 — Terrain tabs */}
       <TerrainTabs />
 
-      {/* 05 — OEM-fit full-bleed */}
+      {/* 06 — OEM-fit full-bleed */}
       <section className="relative h-[70dvh] min-h-[500px] overflow-hidden bg-charcoal">
         <Image
           src="/images/oem-fit.webp"
@@ -263,10 +245,36 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 06 — Our advantage */}
+      {/* 07 — Before / After */}
+      <section className="border-y border-line bg-paper">
+        <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 sm:py-28">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow">Transformation</p>
+            <h2 className="display-lg mt-5">
+              Stock vs. <span className="text-accent">Full Build</span>
+            </h2>
+            <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">
+              Same Jetour. Different presence. Drag the divider — or just watch.
+            </p>
+          </div>
+          <div className="relative mx-auto mt-14 max-w-5xl overflow-hidden rounded-3xl border border-line">
+            <BeforeAfter
+              beforeSrc="/images/before-stock.webp"
+              afterSrc="/images/after-build.webp"
+              beforeClassName="grayscale-[0.85] brightness-[0.6] contrast-[0.9]"
+              afterClassName="saturate-[1.15] contrast-[1.05]"
+              beforeLabel="Stock"
+              afterLabel="Full Build"
+              alt="Jetour T2 stock vs. full body kit build"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 08 — Our advantage */}
       <section className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 sm:py-28">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">Why Buy Wholesale From Us</p>
+          <p className="eyebrow">Why Buy From Us</p>
           <h2 className="display-lg mt-5">
             We are the manufacturer. Not the middleman.
           </h2>
@@ -287,66 +295,6 @@ export default async function HomePage() {
               <p className="mt-3 text-sm leading-relaxed text-muted">{f.desc}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* 07 — Explore cards */}
-      <section className="bg-charcoal">
-        <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 sm:py-28">
-          <div className="mb-14 text-center">
-            <p className="eyebrow-dark">More Ways to Work With Us</p>
-            <h2 className="display-lg mx-auto mt-5 max-w-3xl text-white">
-              Four doors into the Jetour ecosystem.
-            </h2>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {exploreCards.map((card) => (
-              <Link
-                key={card.title}
-                href={card.href}
-                className={`group relative flex h-full flex-col overflow-hidden rounded-3xl ${card.color} p-6 text-white transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-8`}
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10">
-                  <card.icon className="h-5 w-5" strokeWidth={1.5} />
-                </div>
-                <h3 className="mt-6 font-display text-2xl font-black uppercase tracking-tight">{card.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-white/85">{card.desc}</p>
-                <div className="mt-6 flex items-center gap-2 font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-white/90">
-                  Open
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2} />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 08 — Featured products */}
-      <section className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 sm:py-28">
-        <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow">Most Popular Kits</p>
-            <h2 className="display-lg mt-5">Hand-picked conversions.</h2>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">
-              The kits our wholesale customers build most.
-            </p>
-          </div>
-          <Link
-            href="/products?model=T2"
-            className="hidden shrink-0 items-center gap-2 font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-ink transition-colors hover:text-accent sm:flex"
-          >
-            View all <MoveRight className="h-4 w-4" strokeWidth={2} />
-          </Link>
-        </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {featured.map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
-        </div>
-        <div className="mt-10 text-center sm:hidden">
-          <Link href="/products?model=T2" className="btn-ghost">
-            View all kits
-          </Link>
         </div>
       </section>
 
@@ -390,28 +338,33 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 10 — Before / After */}
-      <section className="border-y border-line bg-paper">
-        <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 sm:py-28">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow">Transformation</p>
-            <h2 className="display-lg mt-5">
-              Stock vs. <span className="text-accent">Full Build</span>
+      {/* 10 — Explore cards */}
+      <section className="bg-charcoal">
+        <div className="mx-auto max-w-[1440px] px-4 pb-20 sm:px-6 sm:pb-28">
+          <div className="mb-14 text-center">
+            <p className="eyebrow-dark">More Ways to Work With Us</p>
+            <h2 className="display-lg mx-auto mt-5 max-w-3xl text-white">
+              Four doors into the Jetour ecosystem.
             </h2>
-            <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">
-              Same Jetour. Different presence. Drag the divider — or just watch.
-            </p>
           </div>
-          <div className="relative mx-auto mt-14 max-w-5xl overflow-hidden rounded-3xl border border-line">
-            <BeforeAfter
-              beforeSrc="/images/before-stock.webp"
-              afterSrc="/images/after-build.webp"
-              beforeClassName="grayscale-[0.85] brightness-[0.6] contrast-[0.9]"
-              afterClassName="saturate-[1.15] contrast-[1.05]"
-              beforeLabel="Stock"
-              afterLabel="Full Build"
-              alt="Jetour T2 stock vs. full body kit build"
-            />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {exploreCards.map((card) => (
+              <Link
+                key={card.title}
+                href={card.href}
+                className={`group relative flex h-full flex-col overflow-hidden rounded-3xl ${card.color} p-6 text-white transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-8`}
+              >
+                <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10">
+                  <card.icon className="h-5 w-5" strokeWidth={1.5} />
+                </div>
+                <h3 className="mt-6 font-display text-2xl font-black uppercase tracking-tight">{card.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-white/85">{card.desc}</p>
+                <div className="mt-6 flex items-center gap-2 font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-white/90">
+                  Open
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2} />
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
