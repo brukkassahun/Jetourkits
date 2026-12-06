@@ -1,10 +1,40 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft, AlertTriangle, Shield, AlertCircle, XCircle, CheckCircle } from "lucide-react";
 import { site } from "@/lib/site";
 
-export const metadata = {
-  title: "No Returns & No Refunds Policy",
-  description: `Returns & Refund Policy for ${site.name}`,
+export const metadata: Metadata = {
+  title: "Returns & Refunds Policy",
+  description:
+    "Returns and refunds policy for Jetour T2 aftermarket parts. All sales are final — learn about our no-returns policy, shipping damage claims, and warranty coverage for wholesale orders.",
+  keywords: [
+    "Jetour T2 returns policy",
+    "no returns car parts",
+    "wholesale parts refunds",
+    "shipping damage claims",
+    "Jetour T2 warranty",
+    "car parts refund policy",
+    "Jetour Kits returns",
+    "aftermarket parts warranty",
+  ],
+  openGraph: {
+    type: "website",
+    url: "/legal/returns",
+    title: "Returns & Refunds Policy",
+    description:
+      "Returns and refunds policy for Jetour T2 aftermarket parts. All sales are final — learn about our no-returns policy, shipping damage claims, and warranty coverage for wholesale orders.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Returns & Refunds Policy — Jetour Kits",
+      },
+    ],
+  },
+  alternates: {
+    canonical: "/legal/returns",
+  },
 };
 
 export default function ReturnsPolicyPage() {
@@ -19,7 +49,7 @@ export default function ReturnsPolicyPage() {
           Back to home
         </Link>
 
-        <div className="bg-panel rounded-xl border border-line p-8 lg:p-12">
+        <article className="bg-panel rounded-xl border border-line p-8 lg:p-12">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 bg-flare-dim rounded-lg flex items-center justify-center">
               <XCircle className="w-5 h-5 text-flare" />
@@ -54,7 +84,7 @@ export default function ReturnsPolicyPage() {
                 As a wholesale distributor working directly with manufacturers, we operate on very thin margins and volume-based
                 pricing. The cost of processing returns, inspecting items, and restocking inventory at a wholesale level would
                 make our business model unsustainable. Each order is processed and shipped directly from our factory partners
-                or Dubai warehouse, and reverse logistics for wholesale parts are prohibitively expensive.
+                or warehouse in Guangzhou, China, and reverse logistics for wholesale parts are prohibitively expensive.
               </p>
             </div>
 
@@ -170,7 +200,7 @@ export default function ReturnsPolicyPage() {
               </div>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </main>
   );

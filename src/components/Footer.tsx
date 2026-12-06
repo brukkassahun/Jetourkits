@@ -31,6 +31,34 @@ export default function Footer() {
               <p className="mb-3 font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-white/50">New kit alerts</p>
               <NewsletterForm variant="dark" />
             </div>
+            <div className="mt-7">
+              <p className="mb-3 font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-white/50">Connect with us</p>
+              <ul className="space-y-2">
+                <li>
+                  <a
+                    href={`https://wa.me/${site.whatsapp}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Chat with us on WhatsApp"
+                    className="text-sm text-white/80 transition-colors hover:text-cream"
+                  >
+                    WhatsApp
+                  </a>
+                </li>
+                <li className="text-sm text-white/80">
+                  WeChat: {site.wechat}
+                </li>
+                <li>
+                  <a
+                    href={`mailto:${site.email}`}
+                    aria-label={`Email us at ${site.email}`}
+                    className="text-sm text-white/80 transition-colors hover:text-cream"
+                  >
+                    {site.email}
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
 
           {/* Company */}

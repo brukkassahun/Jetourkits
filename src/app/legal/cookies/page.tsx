@@ -32,7 +32,7 @@ export default function CookiePolicyPage() {
           Back to home
         </Link>
 
-        <div className="bg-panel rounded-xl border border-line p-8 lg:p-12">
+        <article className="bg-panel rounded-xl border border-line p-8 lg:p-12">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 bg-accent-dim rounded-lg flex items-center justify-center">
               <Cookie className="w-5 h-5 text-accent" />
@@ -181,7 +181,7 @@ export default function CookiePolicyPage() {
               </p>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </main>
   );

@@ -20,6 +20,43 @@ import ProductCard from "@/components/ProductCard";
 import BeforeAfter from "@/components/BeforeAfter";
 import TerrainTabs from "@/components/TerrainTabs";
 import { listProducts } from "@/lib/products-db";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Jetour T2 Aftermarket Parts & Accessories — Premium OEM-Fit Upgrades",
+  description:
+    "Shop premium Jetour T2 aftermarket parts and accessories. OEM-fit body kits, bumpers, roof racks, side steps, and off-road upgrades from ISO 9001 & IATF 16949 certified manufacturers. Worldwide wholesale shipping.",
+  keywords: [
+    "Jetour T2 aftermarket parts",
+    "Jetour T2 accessories",
+    "Jetour T2 body kit",
+    "Jetour T2 upgrades",
+    "Jetour T2 off-road parts",
+    "Jetour T2 bumper",
+    "Jetour T2 roof rack",
+    "OEM-fit Jetour parts",
+    "Jetour T2 modifications",
+    "wholesale car parts China",
+  ],
+  openGraph: {
+    type: "website",
+    url: "/",
+    title: "Jetour T2 Aftermarket Parts & Accessories — Premium OEM-Fit Upgrades",
+    description:
+      "Shop premium Jetour T2 aftermarket parts and accessories. OEM-fit body kits, bumpers, roof racks, side steps, and off-road upgrades from ISO 9001 & IATF 16949 certified manufacturers. Worldwide wholesale shipping.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Jetour Kits — Premium Aftermarket Parts for Jetour T2",
+      },
+    ],
+  },
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export const revalidate = 60;
 

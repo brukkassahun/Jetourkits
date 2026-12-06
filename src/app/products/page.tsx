@@ -9,9 +9,39 @@ import FilterBar from "@/components/FilterBar";
 import Pagination from "@/components/Pagination";
 
 export const metadata: Metadata = {
-  title: "All Body Kits",
+  title: "Jetour T2 Parts Catalog — Browse All Aftermarket Accessories",
   description:
-    "Browse every body kit, bumper, rack and aero upgrade for the Jetour T2 — OEM-fit guaranteed, shipped worldwide.",
+    "Browse the full Jetour T2 aftermarket parts catalog — body kits, bumpers, roof racks, side steps, LED lighting and off-road accessories. OEM-fit guaranteed, with worldwide wholesale shipping.",
+  keywords: [
+    "Jetour T2 parts catalog",
+    "Jetour T2 accessories",
+    "Jetour T2 body kits",
+    "Jetour T2 bumpers",
+    "Jetour T2 roof rack",
+    "Jetour T2 side steps",
+    "Jetour T2 off-road parts",
+    "Jetour T2 LED lights",
+    "aftermarket Jetour parts",
+    "Jetour T2 modifications",
+  ],
+  openGraph: {
+    type: "website",
+    url: "/products",
+    title: "Jetour T2 Parts Catalog — Browse All Aftermarket Accessories",
+    description:
+      "Browse the full Jetour T2 aftermarket parts catalog — body kits, bumpers, roof racks, side steps, LED lighting and off-road accessories. OEM-fit guaranteed, with worldwide wholesale shipping.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Jetour T2 Parts Catalog — Jetour Kits",
+      },
+    ],
+  },
+  alternates: {
+    canonical: "/products",
+  },
 };
 
 export const revalidate = 60;

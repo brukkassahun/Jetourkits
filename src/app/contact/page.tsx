@@ -57,7 +57,7 @@ export default function ContactPage() {
   ];
 
   const quickActions = [
-    { icon: Package, label: "Track an existing order", href: "/track" },
+    { icon: Package, label: "Track an existing order", href: "/faq" },
     { icon: ShoppingCart, label: "Browse our catalog", href: "/products" },
     { icon: FileText, label: "Request a bulk quote", href: "/quote" },
   ];

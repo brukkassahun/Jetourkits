@@ -4,9 +4,39 @@ import Image from "next/image";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Wholesale & Custom Orders",
+  title: "Wholesale & Bulk Orders — Jetour T2 Parts",
   description:
-    "Bulk body-kit pricing, factory custom branding and consolidated international freight for resellers, workshops and fleet builders.",
+    "Get wholesale and bulk pricing on Jetour T2 aftermarket parts. Factory-direct sourcing, custom OEM/ODM branding, and consolidated sea freight for resellers, workshops, and fleet builders worldwide.",
+  keywords: [
+    "Jetour T2 wholesale",
+    "Jetour T2 bulk orders",
+    "Jetour T2 parts wholesale",
+    "bulk body kits China",
+    "Jetour T2 dealer pricing",
+    "OEM ODM car parts",
+    "wholesale auto parts China",
+    "Jetour T2 reseller",
+    "fleet vehicle parts",
+    "container shipping car parts",
+  ],
+  openGraph: {
+    type: "website",
+    url: "/wholesale",
+    title: "Wholesale & Bulk Orders — Jetour T2 Parts",
+    description:
+      "Get wholesale and bulk pricing on Jetour T2 aftermarket parts. Factory-direct sourcing, custom OEM/ODM branding, and consolidated sea freight for resellers, workshops, and fleet builders worldwide.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Wholesale Jetour T2 Parts — Jetour Kits",
+      },
+    ],
+  },
+  alternates: {
+    canonical: "/wholesale",
+  },
 };
 
 const tiers = [

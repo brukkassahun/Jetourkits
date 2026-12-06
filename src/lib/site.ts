@@ -8,7 +8,7 @@ export const site = {
   wechat: "bnaruto95",
   wechatQr: "/images/wechat-qr-code.webp",
   email: "contact@sourcingbros.com",
-  address: "China,China",
+  address: "Guangzhou, China",
 };
 
 export const navLinks = [

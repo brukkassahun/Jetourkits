@@ -32,7 +32,7 @@ export default function Header() {
           </div>
 
           {/* Desktop nav — show on lg+; fold/big-tablet gets hamburger */}
-          <nav className="hidden items-center gap-5 lg:flex xl:gap-8">
+          <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex xl:gap-8">
             {navLinks.map((l) => (
               <Link
                 key={l.href}
@@ -68,7 +68,7 @@ export default function Header() {
             <button
               onClick={() => setOpen(!open)}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink lg:hidden"
-              aria-label="Toggle menu"
+              aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
             >
               {open ? <X className="h-5 w-5" strokeWidth={1.5} /> : <Menu className="h-5 w-5" strokeWidth={1.5} />}
@@ -83,7 +83,7 @@ export default function Header() {
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
-        <nav className="flex flex-col gap-1 p-6">
+        <nav aria-label="Mobile navigation" className="flex flex-col gap-1 p-6">
           {navLinks.map((l, i) => (
             <Link
               key={l.href}

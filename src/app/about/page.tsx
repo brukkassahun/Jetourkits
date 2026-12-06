@@ -1,11 +1,42 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Shield, Factory, Microscope, Package, Star } from "lucide-react";
-import { site, whatsappLink } from "@/lib/site";
+import type { Metadata } from "next";
+import { whatsappLink } from "@/lib/site";
 
-export const metadata = {
-  title: "About Us",
-  description: `About ${site.name} — Premium wholesale aftermarket parts for the Jetour T2`,
+export const metadata: Metadata = {
+  title: "About Jetour Kits — Your Trusted Source for T2 Parts",
+  description:
+    "Learn about Jetour Kits — your direct source for OEM-fit Jetour T2 aftermarket parts. We work with ISO 9001 & IATF 16949 certified manufacturers in China and ship wholesale to 30+ countries worldwide.",
+  keywords: [
+    "about Jetour Kits",
+    "Jetour T2 parts supplier",
+    "Jetour T2 aftermarket manufacturer",
+    "ISO 9001 car parts",
+    "IATF 16949 certified parts",
+    "Jetour T2 wholesale",
+    "Chinese auto parts exporter",
+    "OEM-fit Jetour parts",
+    "aftermarket parts China",
+  ],
+  openGraph: {
+    type: "website",
+    url: "/about",
+    title: "About Jetour Kits — Your Trusted Source for T2 Parts",
+    description:
+      "Learn about Jetour Kits — your direct source for OEM-fit Jetour T2 aftermarket parts. We work with ISO 9001 & IATF 16949 certified manufacturers in China and ship wholesale to 30+ countries worldwide.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "About Jetour Kits — Premium Aftermarket Parts for Jetour T2",
+      },
+    ],
+  },
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 const stats = [

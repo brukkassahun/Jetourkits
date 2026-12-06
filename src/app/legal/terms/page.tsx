@@ -1,10 +1,40 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft, FileText, CreditCard, Truck, AlertTriangle } from "lucide-react";
 import { site } from "@/lib/site";
 
-export const metadata = {
-  title: "Terms & Conditions",
-  description: `Terms & Conditions for ${site.name}`,
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  description:
+    "Terms of service for Jetour Kits. Read the terms and conditions governing wholesale orders of Jetour T2 aftermarket parts, including payment, shipping, warranties, and liability.",
+  keywords: [
+    "Jetour Kits terms of service",
+    "auto parts terms and conditions",
+    "wholesale car parts terms",
+    "Jetour T2 purchase terms",
+    "aftermarket parts agreement",
+    "car parts warranty terms",
+    "bulk order terms",
+    "Jetour Kits terms",
+  ],
+  openGraph: {
+    type: "website",
+    url: "/legal/terms",
+    title: "Terms of Service",
+    description:
+      "Terms of service for Jetour Kits. Read the terms and conditions governing wholesale orders of Jetour T2 aftermarket parts, including payment, shipping, warranties, and liability.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Terms of Service — Jetour Kits",
+      },
+    ],
+  },
+  alternates: {
+    canonical: "/legal/terms",
+  },
 };
 
 export default function TermsPage() {
@@ -19,7 +49,7 @@ export default function TermsPage() {
           Back to home
         </Link>
 
-        <div className="bg-panel rounded-xl border border-line p-8 lg:p-12">
+        <article className="bg-panel rounded-xl border border-line p-8 lg:p-12">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 bg-accent-dim rounded-lg flex items-center justify-center">
               <FileText className="w-5 h-5 text-accent" />
@@ -108,18 +138,12 @@ export default function TermsPage() {
             <div>
               <h2 className="text-xl font-display font-bold text-ink mt-8 mb-4">Returns and Refunds</h2>
               <p className="text-muted leading-relaxed">
-                Please refer to our{" "}
+                All sales are final. See our{" "}
                 <Link href="/legal/returns" className="text-accent hover:underline">
-                  Return & Refund Policy
+                  Returns Policy
                 </Link>{" "}
-                for detailed information. In summary:
+                for details on warranty claims for defective items.
               </p>
-              <ul className="space-y-2 text-muted list-disc pl-5 mt-3">
-                <li>Returns accepted within 14 days of delivery for defective or incorrect items.</li>
-                <li>Items must be in original packaging and unused condition.</li>
-                <li>Custom or special-order items may not be returnable.</li>
-                <li>Return shipping costs may be the buyer&apos;s responsibility unless the item is defective.</li>
-              </ul>
             </div>
 
             <div>
@@ -158,8 +182,8 @@ export default function TermsPage() {
             <div>
               <h2 className="text-xl font-display font-bold text-ink mt-8 mb-4">Governing Law</h2>
               <p className="text-muted leading-relaxed">
-                These Terms shall be governed by and construed in accordance with the laws of the United Arab Emirates.
-                Any disputes shall be resolved through the courts of Dubai, UAE. Both parties agree to attempt good-faith
+                These Terms shall be governed by and construed in accordance with the laws of the People&apos;s Republic of China.
+                Any disputes shall be resolved through the courts of China. Both parties agree to attempt good-faith
                 negotiation before pursuing legal action.
               </p>
             </div>
@@ -199,7 +223,7 @@ export default function TermsPage() {
               </div>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </main>
   );

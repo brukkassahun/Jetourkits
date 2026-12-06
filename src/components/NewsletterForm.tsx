@@ -15,8 +15,8 @@ export default function NewsletterForm({ variant = "light" }: NewsletterFormProp
     e.preventDefault();
     if (!email.includes("@")) return;
     try {
-      const list = JSON.parse(localStorage.getItem("mk-newsletter") ?? "[]");
-      localStorage.setItem("mk-newsletter", JSON.stringify([...list, { email, at: Date.now() }]));
+      const list = JSON.parse(localStorage.getItem("jetourkits-newsletter") ?? "[]");
+      localStorage.setItem("jetourkits-newsletter", JSON.stringify([...list, { email, at: Date.now() }]));
     } catch {}
     setDone(true);
   };

@@ -1,10 +1,40 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft, Shield, Eye, Lock, FileText, Globe, User } from "lucide-react";
 import { site } from "@/lib/site";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `Privacy Policy for ${site.name}`,
+  description:
+    "Privacy policy for Jetour Kits. Learn how we collect, use, and protect your personal data when you order Jetour T2 aftermarket parts and wholesale auto parts from our website.",
+  keywords: [
+    "Jetour Kits privacy policy",
+    "auto parts privacy",
+    "wholesale data protection",
+    "car parts website privacy",
+    "GDPR car parts",
+    "personal data collection",
+    "Jetour T2 parts privacy",
+    "website privacy policy",
+  ],
+  openGraph: {
+    type: "website",
+    url: "/legal/privacy",
+    title: "Privacy Policy",
+    description:
+      "Privacy policy for Jetour Kits. Learn how we collect, use, and protect your personal data when you order Jetour T2 aftermarket parts and wholesale auto parts from our website.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Privacy Policy — Jetour Kits",
+      },
+    ],
+  },
+  alternates: {
+    canonical: "/legal/privacy",
+  },
 };
 
 export default function PrivacyPolicyPage() {
@@ -19,7 +49,7 @@ export default function PrivacyPolicyPage() {
           Back to home
         </Link>
 
-        <div className="bg-panel rounded-xl border border-line p-8 lg:p-12">
+        <article className="bg-panel rounded-xl border border-line p-8 lg:p-12">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 bg-accent-dim rounded-lg flex items-center justify-center">
               <Shield className="w-5 h-5 text-accent" />
@@ -167,7 +197,7 @@ export default function PrivacyPolicyPage() {
               </h2>
               <p className="text-muted leading-relaxed">
                 Your information may be transferred to and processed in countries other than your country of residence,
-                including the United Arab Emirates. We ensure appropriate safeguards are in place to protect your data
+                including China. We ensure appropriate safeguards are in place to protect your data
                 in accordance with this Privacy Policy.
               </p>
             </div>
@@ -211,7 +241,7 @@ export default function PrivacyPolicyPage() {
               </div>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </main>
   );

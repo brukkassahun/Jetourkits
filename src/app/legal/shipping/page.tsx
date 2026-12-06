@@ -1,10 +1,40 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft, Truck, Clock, Package, Scale, FileText } from "lucide-react";
 import { site } from "@/lib/site";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Shipping Policy",
-  description: `Shipping Policy for ${site.name}`,
+  description:
+    "Shipping policy for Jetour T2 aftermarket parts. International freight rates, processing times, carriers, customs duties, and order tracking for wholesale orders shipped worldwide from China.",
+  keywords: [
+    "Jetour T2 shipping policy",
+    "car parts shipping China",
+    "international auto parts freight",
+    "DHL car parts shipping",
+    "sea freight body kits",
+    "customs duties car parts",
+    "wholesale auto parts shipping",
+    "Jetour Kits shipping",
+  ],
+  openGraph: {
+    type: "website",
+    url: "/legal/shipping",
+    title: "Shipping Policy",
+    description:
+      "Shipping policy for Jetour T2 aftermarket parts. International freight rates, processing times, carriers, customs duties, and order tracking for wholesale orders shipped worldwide from China.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Shipping Policy — Jetour Kits",
+      },
+    ],
+  },
+  alternates: {
+    canonical: "/legal/shipping",
+  },
 };
 
 export default function ShippingPolicyPage() {
@@ -34,7 +64,7 @@ export default function ShippingPolicyPage() {
           Back to home
         </Link>
 
-        <div className="bg-panel rounded-xl border border-line p-8 lg:p-12">
+        <article className="bg-panel rounded-xl border border-line p-8 lg:p-12">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 bg-accent-dim rounded-lg flex items-center justify-center">
               <Truck className="w-5 h-5 text-accent" />
@@ -110,7 +140,7 @@ export default function ShippingPolicyPage() {
                   <strong className="text-ink">Large Orders:</strong> Orders over $25,000 may require additional processing time. We will notify you.
                 </li>
                 <li>
-                  <strong className="text-ink">Weekends & Holidays:</strong> Orders placed on weekends or UAE public holidays will be processed the next business day.
+                  <strong className="text-ink">Weekends & Holidays:</strong> Orders placed on weekends or China public holidays will be processed the next business day.
                 </li>
               </ul>
             </div>
@@ -121,21 +151,20 @@ export default function ShippingPolicyPage() {
                 Shipping Methods & Carriers
               </h2>
               <p className="text-muted leading-relaxed">
-                We partner with established international freight forwarders and courier services to ensure reliable delivery.
-                Available shipping methods include:
+                We ship worldwide from our facility in Guangzhou, China to over 40 countries. Available shipping methods include:
               </p>
               <ul className="space-y-2 text-muted list-disc pl-5 mt-2">
                 <li>
-                  <strong className="text-ink">Air Freight:</strong> Fastest option, recommended for urgent orders (3–7 days to most destinations)
+                  <strong className="text-ink">DHL Express:</strong> Fastest option, recommended for urgent orders (3–7 days to most destinations)
                 </li>
                 <li>
                   <strong className="text-ink">Sea Freight:</strong> Most economical for large orders, ideal for non-urgent deliveries (15–30 days)
                 </li>
                 <li>
-                  <strong className="text-ink">Express Courier:</strong> DHL, FedEx, or Aramex for smaller packages (3–5 days)
+                  <strong className="text-ink">Air Freight:</strong> Balanced option for medium-sized orders (7–14 days)
                 </li>
                 <li>
-                  <strong className="text-ink">Local Delivery (UAE):</strong> Same-day or next-day delivery available within Dubai and Sharjah
+                  <strong className="text-ink">Express Courier:</strong> FedEx or UPS for smaller packages (3–5 days)
                 </li>
               </ul>
               <p className="text-muted mt-3">
@@ -191,12 +220,12 @@ export default function ShippingPolicyPage() {
             <div>
               <h2 className="text-xl font-display font-bold text-ink mt-8 mb-4">Order Tracking</h2>
               <p className="text-muted leading-relaxed">
-                Once your order ships, you will receive a shipping confirmation email with tracking information. You can also track
-                your order status on our{" "}
-                <Link href="/track" className="text-accent hover:underline">
-                  Track Order
+                Once your order ships, you will receive a shipping confirmation email with tracking information. You can contact
+                our{" "}
+                <Link href="/contact" className="text-accent hover:underline">
+                  customer support
                 </Link>{" "}
-                page using your order ID. Tracking updates include: order placed, processing, shipped, in transit, and delivered.
+                with your order ID for status updates. Tracking updates include: order placed, processing, shipped, in transit, and delivered.
               </p>
             </div>
 
@@ -236,7 +265,7 @@ export default function ShippingPolicyPage() {
               </div>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </main>
   );
