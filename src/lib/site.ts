@@ -14,6 +14,7 @@ export const site = {
 export const navLinks = [
   { href: "/products?model=T2", label: "Shop Kits" },
   { href: "/wholesale", label: "Wholesale" },
+  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact Us" },
   { href: "/about", label: "About Us" },
 ];

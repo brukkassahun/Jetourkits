@@ -5,6 +5,7 @@ import Logo from "./Logo";
 
 const companyLinks = [
   { href: "/about", label: "About Us" },
+  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
   { href: "/faq", label: "FAQ" },
   { href: "/quote", label: "Request Quote" },

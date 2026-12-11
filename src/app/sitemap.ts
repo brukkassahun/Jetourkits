@@ -1,5 +1,6 @@
 // Next.js sitemap — auto-generates /sitemap.xml
 import type { MetadataRoute } from "next";
+import { blogPosts } from "@/lib/blog-posts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://jetourkits.com";
@@ -16,6 +17,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${base}/products`,
       lastModified,
       changeFrequency: "daily" as const,
+      priority: 0.9,
+    },
+    {
+      url: `${base}/blog`,
+      lastModified,
+      changeFrequency: "weekly" as const,
       priority: 0.9,
     },
     {
@@ -68,6 +75,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
+  // Blog article URLs
+  const blogPages = blogPosts.map((post) => ({
+    url: `${base}/blog/${post.slug}`,
+    lastModified: new Date(post.date),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
   // Product-specific URLs (dynamic from Supabase in production)
   const productSlugs = [
     "t2-front-grille-black",
@@ -91,5 +106,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...productPages];
+  return [...staticPages, ...blogPages, ...productPages];
 }
